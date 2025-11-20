@@ -1,0 +1,569 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "QUE.#####",
+ "creation": "2023-03-05 11:47:56.722515",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "patient_name",
+  "mobile",
+  "gender",
+  "age",
+  "sales_invoice",
+  "sales_order",
+  "source_order",
+  "district",
+  "refered_from",
+  "phone",
+  "company",
+  "column_break_dtetj",
+  "practitioner",
+  "practitioner_name",
+  "referring_practitioner",
+  "department",
+  "type",
+  "doctor_amount",
+  "bill_to",
+  "deb",
+  "is_membership",
+  "discount_level",
+  "full_name",
+  "paid_amount",
+  "discount",
+  "mode_of_payment",
+  "reference",
+  "debtor",
+  "customer",
+  "is_free",
+  "follow_up",
+  "is_package",
+  "bill_to_other_customer",
+  "other_customer",
+  "customers_name",
+  "date",
+  "time",
+  "que_steps",
+  "fee_validity",
+  "que_type",
+  "consulataion",
+  "status",
+  "patient_encounter",
+  "is_insurance",
+  "is_employee",
+  "employee",
+  "emergency",
+  "token_no",
+  "obs",
+  "gyn",
+  "diagnosis",
+  "do_type",
+  "refer_request"
+ ],
+ "fields": [
+  {
+   "allow_in_quick_entry": 1,
+   "fetch_from": "patient.patient_name",
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient name"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fetch_from": "patient.sex",
+   "fieldname": "gender",
+   "fieldtype": "Data",
+   "label": "Gender"
+  },
+  {
+   "fieldname": "age",
+   "fieldtype": "Data",
+   "label": "Age",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_dtetj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "practitioner.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Medical Department",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_free != 1 && !doc.is_insurance && in_list(frappe.user_roles, 'Cashier')",
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Paid amount",
+   "set_only_once": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:!doc.is_insurance && !doc.bill_to_other_customer",
+   "fieldname": "is_free",
+   "fieldtype": "Check",
+   "label": "Is Free",
+   "set_only_once": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "label": "Date",
+   "read_only": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "time",
+   "fieldtype": "Time",
+   "hidden": 1,
+   "label": "Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "que_type",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Que Type",
+   "options": "New Patient\nFollow Up\nRevisit\nRenew\nRefer"
+  },
+  {
+   "fetch_from": "doctor.op_consulting_charge_item",
+   "fieldname": "consulataion",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Consulataion"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Sales invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nCanceled\nClosed\nRefunded\nRenewed\nRevisit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fee_validity",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Fee validity",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "follow_up",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Follow up",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_order",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Source Order",
+   "options": "Source Order"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_package",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Package"
+  },
+  {
+   "depends_on": "eval:doc.is_free != 1  && in_list(frappe.user_roles, 'Cashier')",
+   "fetch_from": "practitioner.op_consulting_charge",
+   "fieldname": "doctor_amount",
+   "fieldtype": "Currency",
+   "label": "Consultant Amount",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_insurance",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Insurance",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "doctor.first_name",
+   "fieldname": "referring_practitioner",
+   "fieldtype": "Data",
+   "label": "Referring Consultant",
+   "read_only": 1
+  },
+  {
+   "fieldname": "patient_encounter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Patient Encounter",
+   "options": "Patient Encounter"
+  },
+  {
+   "fetch_from": "practitioner.practitioner_name",
+   "fieldname": "practitioner_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Consultant Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "emergency",
+   "fieldtype": "Link",
+   "label": "Emergency",
+   "options": "Emergency",
+   "read_only": 1
+  },
+  {
+   "default": "Waiting",
+   "fieldname": "que_steps",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Que State",
+   "options": "Waiting\nCalled\nMissed",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_employee",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Data",
+   "label": "Employee",
+   "read_only": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Consultant",
+   "options": "Healthcare Practitioner",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "token_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Token No",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.territory",
+   "fieldname": "district",
+   "fieldtype": "Link",
+   "label": "District",
+   "options": "Territory",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.department == 'OBS AND GYN'",
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "mandatory_depends_on": "eval: doc.department == 'OBS AND GYN'",
+   "options": "\nOBS\nGYN"
+  },
+  {
+   "fieldname": "obs",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "OBS",
+   "options": "OBS"
+  },
+  {
+   "fieldname": "gyn",
+   "fieldtype": "Link",
+   "label": "GYN",
+   "options": "GYN",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.mobile",
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refered_from",
+   "fieldtype": "Link",
+   "label": "Refered From",
+   "options": "Refered From",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "refered_from.phone",
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "diagnosis",
+   "fieldtype": "Data",
+   "label": "Diagnosis",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.bill == \"Debtor\"",
+   "fetch_from": "customer.customer_group",
+   "fieldname": "debtor",
+   "fieldtype": "Data",
+   "label": "Debtor",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.paid_amount > 0 && !doc.bill_to && doc.is_free==0",
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Mode of Payment",
+   "mandatory_depends_on": "eval: doc.paid_amount > 0   && !doc.bill_to",
+   "options": "Mode of Payment",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Remark",
+   "mandatory_depends_on": "eval:doc.is_free == 1",
+   "set_only_once": 1
+  },
+  {
+   "depends_on": "eval:doc.is_free != 1 ",
+   "fieldname": "bill_to",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Bill To",
+   "options": "Customer",
+   "set_only_once": 1
+  },
+  {
+   "depends_on": "eval:doc.is_free != 1",
+   "fetch_from": "bill_to.customer_name",
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_free != 1  && in_list(frappe.user_roles, 'Cashier')",
+   "fieldname": "discount",
+   "fieldtype": "Currency",
+   "label": "Discount",
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "practitioner.doc_type",
+   "fieldname": "do_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Do Type",
+   "options": "Doctor Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refer_request",
+   "fieldtype": "Small Text",
+   "label": "Refer Request"
+  },
+  {
+   "fetch_from": "patient.customer_group",
+   "fieldname": "deb",
+   "fieldtype": "Link",
+   "label": "Debtor",
+   "options": "Customer Group",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.companys",
+   "fieldname": "company",
+   "fieldtype": "Data",
+   "label": "Company",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.is_free != 1 && !doc.is_insurance ",
+   "fieldname": "bill_to_other_customer",
+   "fieldtype": "Check",
+   "label": "Bill To Insurance / Other Customer",
+   "set_only_once": 1
+  },
+  {
+   "depends_on": "bill_to_other_customer",
+   "fieldname": "other_customer",
+   "fieldtype": "Link",
+   "label": "Other Customer",
+   "mandatory_depends_on": "bill_to_other_customer",
+   "options": "Customer",
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "other_customer.customer_name",
+   "fieldname": "customers_name",
+   "fieldtype": "Data",
+   "label": "Customers Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "patient.is_membership",
+   "fetch_if_empty": 1,
+   "fieldname": "is_membership",
+   "fieldtype": "Data",
+   "label": "Is Membership",
+   "read_only": 1
+  },
+  {
+   "depends_on": "is_membership",
+   "fetch_from": "patient.percentage",
+   "fetch_if_empty": 1,
+   "fieldname": "discount_level",
+   "fieldtype": "Percent",
+   "label": "Discount Level",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-21 08:25:16.425999",
+ "modified_by": "Administrator",
+ "module": "HIS",
+ "name": "Que",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cashier",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "select": 1,
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Laboratory User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "patient_name"
+}
